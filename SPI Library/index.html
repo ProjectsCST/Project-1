@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPI Central Library</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo"><b>SPI</b> Central Library</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('books')">Books</a></li>
+            <li><a href="#" onclick="showPage('register')">Register</a></li>
+            <li><a href="#" onclick="showPage('login')" id="login-link">Login</a></li>
+            <li><a href="#" onclick="showPage('dashboard')" id="dash-link" style="display:none;">My Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+
+        <!-- Home Page -->
+        <section id="home" class="page">
+            <div class="hero">
+                <h1>Welcome to SPI Central Library</h1>
+                <p>Empowering Students through Knowledge.</p>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search books by name or department..." onkeyup="searchBooks()">
+                </div>
+            </div>
+            
+            
+            <div class="goals">
+                <h2>Our Mission & Goals</h2>
+                <div class="goal-cards">
+                    <div class="card">Digital Access to 1000+ Books</div>
+                    <div class="card">24/7 Study Environment</div>
+                    <div class="card">Resource Sharing for All Departments</div>
+                </div>
+            </div>
+
+            <div class="departments">
+                <h2>Departments</h2>
+                <div class="dept-grid">
+                    <span>Computer</span><span>Civil</span><span>Electrical</span>
+                    <span>Mechanical</span><span>Electronics</span><span>AIDT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Page -->
+        <section id="register" class="page" style="display:none;">
+            <div class="form-box">
+                <h2>Student Registration</h2>
+                <input type="text" id="regName" placeholder="Full Name">
+                <input type="number" id="regRoll" placeholder="Roll Number">
+                <select id="regDept">
+                    <option value="">Select Department</option>
+                    <option value="Computer">Computer</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Electrical">Electrical</option>
+                </select>
+                <input type="text" id="regSem" placeholder="Semester">
+                <input type="text" id="regMobile" placeholder="Mobile Number">
+                <input type="password" id="regPass" placeholder="Password">
+                <button onclick="handleRegister()">Register</button>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="page" style="display:none;">
+            <div class="form-box">
+                <h2>Student Login</h2>
+                <input type="number" id="loginRoll" placeholder="Roll Number">
+                <input type="password" id="loginPass" placeholder="Password">
+                <button onclick="handleLogin()">Login</button>
+            </div>
+        </section>
+
+        <!-- Books Catalog Page -->
+        <section id="books" class="page" style="display:none;">
+            <h2>Available Books</h2>
+            <div id="book-list" class="book-grid">
+            </div>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="dashboard" class="page" style="display:none;">
+            <h2>My Borrowed Books</h2>
+            <div id="my-books" class="book-grid"></div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy;<b> Projects-1 : </b> Enamul Hasan | Sanim | Mamun | Dept. of CST <p>Sylhet Polytechnic Institue</p></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
